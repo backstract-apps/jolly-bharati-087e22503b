@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: jolly-bharati-087e22503b-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-644507-coll-64d20a60f39547e2820fe5b5ebc1634c/ # e.g. /infallible-naveen-... jolly-bharati-087e22503b/
+  scaleTargetRef:
+    name: jolly-bharati-087e22503b-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: jolly-bharati-087e22503b-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
